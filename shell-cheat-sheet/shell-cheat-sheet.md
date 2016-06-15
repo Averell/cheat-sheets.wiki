@@ -56,3 +56,45 @@ grub handling
 # http://askubuntu.com/questions/205273/how-to-find-out-where-the-grub-is-installed
 dd bs=512 count=1 if=$device 2>/dev/null | strings
 ~~~
+
+OpenSSL handling
+------------
+### Generate a new key and a corresponding CSR in one line
+~~~bash
+openssl req -nodes -newkey rsa:2048 -keyout example.key -out example.pem -subj "/C=GB/ST=London/L=London/O=Global Security/OU=IT Department/CN=example.com"
+~~~
+
+### Generate a new key and a corresponding self-signed certificate in one line
+~~~bash
+openssl req -x509 -nodes -newkey rsa:2048 -keyout example.key -out example.pem -subj "/C=GB/ST=London/L=London/O=Global Security/OU=IT Department/CN=example.com" -days 30
+~~~
+
+### View a certificates' details
+~~~bash
+# $filename corresponds to the X.509 certificate file, which typically would end in .crt, .cert or .pem.
+openssl x509 -in $filename -noout -text 
+~~~
+
+### Viewing the details of a certificate revocation list (CRL)
+~~~bash
+# $filename corresponds to the X.509 certificate file, which typically would end in .crt, .cert or .pem.
+openssl crl -in $filename  -noout -text
+~~~
+
+### DER to PEM conversion
+~~~bash
+openssl x509 -out $output_file -outform pem -text -in $input_file -inform der
+~~~
+
+### Generate the hash value from a certificate
+~~~bash
+openssl x509 -hash -noout -in $filename
+~~~
+
+### Testing STARTTLS
+~~~bash
+# Connects to a mail server and starts TLS session, shows all the server certs (certificate chain) with -showcerts.
+openssl s_client -connect mail.example.com:25 -starttls smtp -showcerts
+~~~
+
+
