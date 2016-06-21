@@ -6,6 +6,12 @@ General recommendations
   * Ubuntu Linux: http://packages.ubuntu.com/xenial/parallel
   * Debian GNU/Linux: https://packages.debian.org/jessie/parallel
 
+### install zsh on every Debian GNU/Linux based machine
+~~~bash
+for hostID in www.example.local mail.example.local db.example.local; do
+  ssh root@selenium-nodes-$hostID "apt-get update; apt-get install -y zsh parallel; wget -O /root/.zshrc http://git.grml.org/f/grml-etc-core/etc/zsh/zshrc; chsh -s /usr/bin/zsh"
+done;
+~~~
 Finding strings in files
 ------------
 ### multiple files in parallel ###
