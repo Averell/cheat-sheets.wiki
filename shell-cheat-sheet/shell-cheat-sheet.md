@@ -25,6 +25,14 @@ parallel --pipe --block 10M grep -A $lines_before -B $lines_after $pattern < $hu
 match='/(blue|yellow)/' invert_match='/(green)/' subsequent_lines=20  parallel --pipe --block 10M awk '"$match && !$invert_match {x=NR+$subsequent_lines}(NR<=x){print}"' < $huge_file
 ~~~
 
+string manipulation
+------------
+### select an array element based on the hostname ###
+~~~bash
+arr=(q w e r t z u i o p)
+echo ${arr[${$((0x${$(echo -n $HOST | md5sum)%% *} % ${#arr[@]}))#-}]}
+~~~
+
 MySQL database handling
 ------------
 ### parallel mysqldump ###
