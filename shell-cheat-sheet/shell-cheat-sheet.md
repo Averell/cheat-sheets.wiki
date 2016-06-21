@@ -33,6 +33,11 @@ arr=(q w e r t z u i o p)
 echo ${arr[${$((0x${$(echo -n $HOST | md5sum)%% *} % ${#arr[@]}))#-}]}
 ~~~
 
+### configure the color of the hostname in the prompt based on the MAC address of the first network interface ###
+~~~base
+host_colors=(2 3 6 7 8 10 11 13 14 15 30 33 39 44 47 51 63 70)
+zstyle ':prompt:*:*:items:host' pre "%B%F{"${host_colors[$(( ${$((0x${$(ip link show | awk '{print $2 }' | sed -n 4p | tr -d ":")%% *} % ${#host_colors[@]}))#-} + 1 ))]}"}"
+~~~
 MySQL database handling
 ------------
 ### parallel mysqldump ###
