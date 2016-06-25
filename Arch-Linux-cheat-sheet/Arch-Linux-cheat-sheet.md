@@ -12,7 +12,7 @@ Basic package installation for a desktop system
  pacman -Sy syslinux \
    zsh \
    sudo \
-   wicd \
+   networkmanager \
    vim \
    tlp \ # http://thinkwiki.de/TLP_-_Linux_Stromsparen
    acpid \
@@ -55,6 +55,7 @@ Basic package installation for a desktop system
    gconf \
    qca-ossl \
    thunar-volman \
+   pavucontrol \
    thunar-archive-plugin \
    thunar-media-tags-plugin \
    zip \
