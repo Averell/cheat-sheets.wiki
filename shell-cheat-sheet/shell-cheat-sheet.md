@@ -46,16 +46,19 @@ zstyle ':prompt:*:*:items:host' pre "%B%F{"${host_colors[$(( ${$((0x${$(ip link 
 ~~~
 MySQL database handling
 ------------
+Please note: If you're using MySQL Server ~> 5.7, then take a look on [mysqlpump](https://dev.mysql.com/doc/refman/5.7/en/mysqlpump.html)
+
 ### parallel mysqldump ###
 ~~~bash
 DATABASE=""
-PASSWORD=""
-mysql $DATABASE -e 'show tables'  -p$PASSWORD | awk '{ print $1 }' | grep -v Tables_in_ | parallel mysqldump -p$PASSWORD $DATABASE {1} '>' {.}.sql
+DB_USER=""
+DB_PASSWORD=""
+mysql --batch --skip-column-names $DATABASE -e 'show tables' -u $DB_USER -p$DB_PASSWORD | parallel mysqldump -u $DB_USER -p$DB_PASSWORD $DATABASE {1} '>' {.}.sql
 ~~~
 
 ### parallel import of SQL dumps ###
 ~~~bash
-ls -rS *.sql | parallel --joblog joblog.txt mysql $DATABASE "<"
+ls -rS *.sql | parallel --joblog joblog.txt mysql -u $DB_USER -p$DB_PASSWORD $DATABASE "<"
 ~~~
 
 git handling
