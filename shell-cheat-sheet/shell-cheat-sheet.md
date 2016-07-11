@@ -53,7 +53,7 @@ Please note: If you're using MySQL Server ~> 5.7, then take a look on [mysqlpump
 DATABASE=""
 DB_USER=""
 DB_PASSWORD=""
-mysql --batch --skip-column-names $DATABASE -e 'show tables' -u $DB_USER -p$DB_PASSWORD | parallel mysqldump -u $DB_USER -p$DB_PASSWORD $DATABASE {1} '>' {.}.sql
+mysql --batch --skip-column-names $DATABASE -e 'show tables' -u $DB_USER -p$DB_PASSWORD | parallel mysqldump --hex-blob --routines --triggers -u $DB_USER -p$DB_PASSWORD $DATABASE {1} '>' {.}.sql
 ~~~
 
 ### parallel import of SQL dumps ###
