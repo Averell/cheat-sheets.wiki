@@ -1,4 +1,5 @@
 ## PowerMock + Hibernate
+~~~java
   @RunWith(PowerMockRunner.class)
   // Avoids something like that:
   //   java.lang.LinkageError: loader constraint violation: loader (instance of org/powermock/core/classloader/MockClassLoader) previously initiated loading for a different type with name "javax/management/MBeanServer"
@@ -12,3 +13,4 @@
          assert true;
       }
   }
+~~~
