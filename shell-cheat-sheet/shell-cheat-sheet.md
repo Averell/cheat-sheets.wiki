@@ -12,15 +12,23 @@ for $hostname in www.example.local mail.example.local db.example.local; do
   ssh root@$hostname "apt-get update; apt-get install -y zsh parallel; wget -O /root/.zshrc http://git.grml.org/f/grml-etc-core/etc/zsh/zshrc; chsh -s /usr/bin/zsh"
 done;
 ~~~
-Finding strings in files
+
+Finding files
 ------------
-### multiple files in parallel ###
+
+### find the latest modified file in a directory recursively ###
+~~~bash
+find . -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -f2- -d" "
+~~~
+
+### Finding strings in files ###
+#### multiple files in parallel ####
 ~~~bash
 # parallel grep: http://unix.stackexchange.com/questions/197352/how-to-start-multi-threaded-grep-in-terminal
 find . -type f -print0  | xargs -0 -P $number_of_processes grep $mypattern > $output_file
 ~~~
 
-### parallel search in a really huge file ###
+#### parallel search in a really huge file ####
 ~~~bash
 parallel --pipe --block 10M grep -A $lines_before -B $lines_after $pattern < $huge_file
 ~~~
