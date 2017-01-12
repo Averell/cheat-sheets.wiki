@@ -33,7 +33,7 @@ find . -type f -print0  | xargs -0 -P $number_of_processes grep $mypattern > $ou
 parallel --pipe --block 10M grep -A $lines_before -B $lines_after $pattern < $huge_file
 ~~~
 
-### parallel search for a pattern in a really huge file – with context lines and an invert-match, too
+#### parallel search for a pattern in a really huge file – with context lines and an invert-match, too ####
 ~~~bash
 # Looking for "blue" and "yellow", but not "green". Print the matching line and the 20 lines, which are following.
 match='/(blue|yellow)/' invert_match='/(green)/' subsequent_lines=20  parallel --pipe --block 10M awk '"$match && !$invert_match {x=NR+$subsequent_lines}(NR<=x){print}"' < $huge_file
