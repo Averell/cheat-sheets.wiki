@@ -6,6 +6,10 @@ General recommendations
   * Arch Linux: https://www.archlinux.org/packages/community/any/parallel/
   * Ubuntu Linux: http://packages.ubuntu.com/xenial/parallel
   * Debian GNU/Linux: https://packages.debian.org/jessie/parallel
+* Install the package 'smem' of your favorite Linux distribution
+  * Arch Linux: https://www.archlinux.org/packages/community/x86_64/smem/
+  * Ubuntu Linux: http://packages.ubuntu.com/xenial/smem
+  * Debian GNU/Linux: https://packages.debian.org/jessie/smem
 
 ### install zsh on every Debian GNU/Linux based machine
 ~~~bash
@@ -16,6 +20,13 @@ done;
 
 ### useful web links
 * [How To Use Top, Netstat, Du, & Other Tools to Monitor Server Resources](https://www.digitalocean.com/community/tutorials/how-to-use-top-netstat-du-other-tools-to-monitor-server-resources)
+
+General maintenance (independent of any Linux distribution)
+------------
+### show memory usage of processes
+~~~bash
+smem -t -k
+~~~
 
 Finding files
 ------------
