@@ -1,5 +1,6 @@
 General recommendations
 ------------
+### package recommendations
 * Use the [zsh](https://wiki.archlinux.org/index.php/zsh) in combination with the [.zshrc](https://grml.org/zsh/) of [grml.org](https://grml.org/).
 * Install the package 'parallel' of your favorite Linux distribution
   * Arch Linux: https://www.archlinux.org/packages/community/any/parallel/
@@ -12,6 +13,9 @@ for $hostname in www.example.local mail.example.local db.example.local; do
   ssh root@$hostname "apt-get update; apt-get install -y zsh parallel; wget -O /root/.zshrc http://git.grml.org/f/grml-etc-core/etc/zsh/zshrc; chsh -s /usr/bin/zsh"
 done;
 ~~~
+
+### useful web links
+* [How To Use Top, Netstat, Du, & Other Tools to Monitor Server Resources](https://www.digitalocean.com/community/tutorials/how-to-use-top-netstat-du-other-tools-to-monitor-server-resources)
 
 Finding files
 ------------
