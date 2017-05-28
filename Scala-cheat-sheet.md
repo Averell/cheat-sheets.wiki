@@ -2,3 +2,6 @@
 ~~~scala
 val map: Map[Int, A] = seq.map(a => a.key -> a)(collection.breakOut)
 ~~~
+
+### Map with only certain keys
+https://stackoverflow.com/a/9294903
