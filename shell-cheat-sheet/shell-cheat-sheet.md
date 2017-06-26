@@ -28,6 +28,16 @@ General maintenance (independent of any Linux distribution)
 smem -t -k
 ~~~
 
+### show available hardware
+~~~bash
+lshw
+~~~
+
+### show network interfaces with link
+~~~bash
+cat /proc/net/dev | awk '{print $1}' | tail -n +4 | cut -d: -f1 | xargs -L 1 ethtool | egrep '(Settings for|Link detected)'
+~~~
+
 Finding files
 ------------
 
