@@ -47,6 +47,11 @@ find . -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -f2- -d" "
 ~~~
 
 ### Finding strings in files ###
+#### extract substrings ####
+~~~bash
+grep -Po 'name="\K[^"]*' $file
+~~~
+
 #### multiple files in parallel ####
 ~~~bash
 # parallel grep: http://unix.stackexchange.com/questions/197352/how-to-start-multi-threaded-grep-in-terminal
