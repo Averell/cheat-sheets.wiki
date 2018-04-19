@@ -82,6 +82,15 @@ echo ${arr[${$((0x${$(echo -n $HOST | md5sum)%% *} % ${#arr[@]}))#-}]}
 host_colors=(2 3 6 7 8 10 11 13 14 15 30 33 39 44 47 51 63 70)
 zstyle ':prompt:*:*:items:host' pre "%B%F{"${host_colors[$(( ${$((0x${$(ip link show | awk '{print $2 }' | sed -n 4p | tr -d ":")%% *} % ${#host_colors[@]}))#-} + 1 ))]}"}"
 ~~~
+
+process handling
+------------
+### Number of threads of a process
+~~~bash
+# https://stackoverflow.com/questions/31792407/how-does-cassandra-utilizes-multiple-cores-to-work
+cat /proc/<process id>/status | grep Threads
+~~~
+
 MySQL database handling
 ------------
 Please note: If you're using MySQL Server ~> 5.7, then take a look on [mysqlpump](https://dev.mysql.com/doc/refman/5.7/en/mysqlpump.html)
