@@ -96,6 +96,11 @@ You can find the latest rows as following:
 cat file.csv | sort -r -t, -nk2 | awk -F  "," '!x[$1]++'
 ~~~
 
+Discussion:
+* https://stackoverflow.com/questions/17048188/how-to-use-awk-sort-by-column-3
+* https://stackoverflow.com/questions/1915636/is-there-a-way-to-uniq-by-column
+* https://unix.stackexchange.com/questions/159695/how-does-awk-a0-work
+
 process handling
 ------------
 ### Number of threads of a process
