@@ -83,6 +83,19 @@ host_colors=(2 3 6 7 8 10 11 13 14 15 30 33 39 44 47 51 63 70)
 zstyle ':prompt:*:*:items:host' pre "%B%F{"${host_colors[$(( ${$((0x${$(ip link show | awk '{print $2 }' | sed -n 4p | tr -d ":")%% *} % ${#host_colors[@]}))#-} + 1 ))]}"}"
 ~~~
 
+### sort rows by second column / find the latest records in the CSV file
+Image you have a CSV file like this:
+~~~
+stack2@example.com,2009-11-27 01:05:47.893000000,example.net,127.0.0.1
+overflow@example.com,2009-11-27 00:58:29.793000000,example.net,255.255.255.0
+overflow@example.com,2009-11-27 00:58:29.646465785,example.net,256.255.255.0
+~~~
+
+You can find the latest rows as following:
+~~~bash
+cat file.csv | sort -r -t, -nk2 | awk '!x[$1]++'
+~~~
+
 process handling
 ------------
 ### Number of threads of a process
