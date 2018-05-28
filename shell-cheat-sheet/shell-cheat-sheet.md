@@ -93,7 +93,7 @@ overflow@example.com,2009-11-27 00:58:29.646465785,example.net,256.255.255.0
 
 You can find the latest rows as following:
 ~~~bash
-cat file.csv | sort -r -t, -nk2 | awk '!x[$1]++'
+cat file.csv | sort -r -t, -nk2 | awk -F  "," '!x[$1]++'
 ~~~
 
 process handling
