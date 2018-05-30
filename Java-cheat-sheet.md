@@ -1,3 +1,9 @@
+## JVM parameters
+### garbage collection
+~~~bash
+-XX:+UseG1GC -XX:G1RSetUpdatingPauseTimePercent=5 -XX:MaxGCPauseMillis=800 -XX:InitiatingHeapOccupancyPercent=70 -XX:ParallelGCThreads=8 -XX:ConcGCThreads=8
+~~~
+
 ## PowerMock + Hibernate
 ~~~java
   @RunWith(PowerMockRunner.class)
