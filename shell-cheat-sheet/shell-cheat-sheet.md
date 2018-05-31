@@ -25,6 +25,7 @@ Bash Scripting
 ------------
 ### Source directory of a bash script
 ~~~bash
+# https://stackoverflow.com/questions/59895/getting-the-source-directory-of-a-bash-script-from-within
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 ~~~
 
