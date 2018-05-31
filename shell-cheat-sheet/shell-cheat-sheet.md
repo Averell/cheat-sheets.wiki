@@ -21,6 +21,13 @@ done;
 ### useful web links
 * [How To Use Top, Netstat, Du, & Other Tools to Monitor Server Resources](https://www.digitalocean.com/community/tutorials/how-to-use-top-netstat-du-other-tools-to-monitor-server-resources)
 
+Bash Scripting
+------------
+### Source directory of a bash script
+~~~bash
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+~~~
+
 General maintenance (independent of any Linux distribution)
 ------------
 ### show memory usage of processes
