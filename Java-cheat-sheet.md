@@ -4,7 +4,8 @@
 -XX:+UseG1GC -XX:G1RSetUpdatingPauseTimePercent=5 -XX:MaxGCPauseMillis=800 -XX:InitiatingHeapOccupancyPercent=70 -XX:ParallelGCThreads=8 -XX:ConcGCThreads=8
 ~~~
 
-## PowerMock + Hibernate
+## Hibernate
+### PowerMock + Hibernate
 ~~~java
   @RunWith(PowerMockRunner.class)
   // Avoids something like that:
@@ -19,4 +20,11 @@
          assert true;
       }
   }
+~~~
+
+### Hibernate SQL logging
+Put the following lines in your ```log4j.properties```.
+~~~
+log4j.logger.org.hibernate.SQL=DEBUG
+log4j.logger.org.hibernate.type=TRACE
 ~~~
