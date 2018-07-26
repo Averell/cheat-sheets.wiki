@@ -60,6 +60,11 @@ find . -type f -printf '%T@ %p\n' | sort -n | tail -1 | cut -f2- -d" "
 grep -Po 'name="\K[^"]*' $file
 ~~~
 
+#### highlight strings in log files ####
+~~~bash
+tail -f log/gc.log.0.current | ack --color --passthru Times:
+~~~
+
 #### multiple files in parallel ####
 ~~~bash
 # parallel grep: http://unix.stackexchange.com/questions/197352/how-to-start-multi-threaded-grep-in-terminal
