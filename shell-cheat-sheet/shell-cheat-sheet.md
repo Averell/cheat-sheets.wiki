@@ -114,6 +114,27 @@ Discussion:
 * https://stackoverflow.com/questions/1915636/is-there-a-way-to-uniq-by-column
 * https://unix.stackexchange.com/questions/159695/how-does-awk-a0-work
 
+### Delete all lines between two matching patterns
+~~~bash
+cat test
+#1
+#start
+#2
+#end
+#3
+sed -n '1,/start/p;/end/,$p' test
+#1
+#start
+#end
+#3
+sed '/start/,/end/d' test
+#1
+#3
+~~~
+
+Discussion:
+* https://stackoverflow.com/questions/6287755/using-sed-to-delete-all-lines-between-two-matching-patterns
+
 process handling
 ------------
 ### Number of threads of a process
@@ -201,5 +222,3 @@ openssl x509 -hash -noout -in $filename
 # Connects to a mail server and starts TLS session, shows all the server certs (certificate chain) with -showcerts.
 openssl s_client -connect mail.example.com:25 -starttls smtp -showcerts
 ~~~
-
-
