@@ -61,4 +61,8 @@ Basic package installation for a desktop system
    zip \
    unzip \
    unrar
+
+
+pacman -S font-bh-ttf ttf-bitstream-vera  ttf-croscore ttf-dejavu ttf-droid ttf-roboto noto-fonts ttf-liberation ttf-ubuntu-font-family
+
 ~~~
