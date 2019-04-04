@@ -65,4 +65,6 @@ Basic package installation for a desktop system
 
 pacman -S font-bh-ttf ttf-bitstream-vera  ttf-croscore ttf-dejavu ttf-droid ttf-roboto noto-fonts ttf-liberation ttf-ubuntu-font-family
 
+yaourt ttf-ms-fonts
+yaourt ttf-google-fonts-git
 ~~~
